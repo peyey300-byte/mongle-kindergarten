@@ -53,6 +53,24 @@ h1 span { color: #ffe0ab; }
 }
 .artwork img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .cover-artwork img { object-position: 90% center; }
+/* Fade the edges of the contained painting into its blurred background. */
+@container (min-aspect-ratio: 11/10) {
+  .artwork img {
+    --spare-width: calc(100cqw - 100cqh);
+    --image-left: calc(var(--spare-width) * .5);
+    --image-right: calc(var(--spare-width) * .5);
+    --edge-fade: clamp(18px, 8cqh, 64px);
+    mask-image: linear-gradient(to right,
+      transparent var(--image-left),
+      #000 calc(var(--image-left) + var(--edge-fade)),
+      #000 calc(100% - var(--image-right) - var(--edge-fade)),
+      transparent calc(100% - var(--image-right)));
+  }
+  .cover-artwork img {
+    --image-left: calc(var(--spare-width) * .9);
+    --image-right: calc(var(--spare-width) * .1);
+  }
+}
 .cover::before, .spread::before {
   content: "";
   position: absolute;
