@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마음이 몽글몽글 곰돌이 유치원</title>
+  <meta name="description" content="빨간 자동차 하나, 함께 놀고 싶은 두 친구. 따뜻한 한국어 낭독과 잔잔한 피아노로 듣는 만 3~5세를 위한 15쪽 동화책.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="마음이 몽글몽글 곰돌이 유치원">
+  <meta property="og:description" content="빨간 자동차 하나, 함께 놀고 싶은 두 친구. 따뜻한 한국어 낭독과 잔잔한 피아노로 듣는 만 3~5세를 위한 15쪽 동화책.">
+  <meta property="og:image" content="https://peyey300-byte.github.io/mongle-kindergarten/public/images/og-image.png">
+  <meta name="robots" content="noindex">
+  <meta property="og:url" content="https://peyey300-byte.github.io/mongle-kindergarten/">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="햇살이 드는 유치원에서 곰돌이 친구 네 명이 블록으로 길을 만들고 빨간 장난감 자동차를 굴리는 수채화">
+  <link rel="stylesheet" href="book.css">
+  <script defer src="pages.js"></script>
+  <script defer src="human-narration.js"></script>
+  <script defer src="book.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="./index.html">곰돌이 유치원</a>
+      <div class="top-actions">
+        <button id="fullscreen" class="quiet" type="button" hidden>전체 화면</button>
+      </div>
+    </header>
+    <section id="cover" class="cover">
+      <div class="introduction">
+        <h1>마음이 몽글몽글<br><span>곰돌이 유치원</span></h1>
+        <p>빨간 자동차 한 대로 시작된<br>곰돌이 친구들의 따뜻한 이야기</p>
+        <button class="primary" id="start" type="button">▶ &nbsp; 동화 듣기</button>
+      </div>
+      <div class="artwork cover-artwork" style="--picture: url('public/images/page-01.jpg'); --focus-x: 48%; --focus-y: 68%">
+        <img src="public/images/page-01.jpg" alt="햇살 가득한 유치원 앞에서 인사하는 네 곰돌이">
+        <div class="character-motion" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section id="reader" class="reader" hidden aria-label="동화책">
+      <div class="spread" id="spread">
+        <div id="artwork" class="artwork">
+          <img id="art" alt="">
+          <div class="character-motion" aria-hidden="true"></div>
+        </div>
+        <div class="counter" id="counter" aria-live="polite" tabindex="-1"></div>
+        <div class="reading">
+          <p id="narration"></p>
+          <button id="reveal" class="quiet" type="button" aria-pressed="false">전체 문장 보기</button>
+          <p id="status" role="status" hidden></p>
+          <section id="questions" hidden aria-labelledby="question-title">
+            <h2 id="question-title" tabindex="-1">함께 이야기해요</h2>
+            <ol>
+              <li>모모는 왜 속상했을까요?</li>
+              <li>토리와 모모는 어떻게 함께 놀게 되었나요?</li>
+              <li>우리도 친구와 함께 놀고 싶을 때 어떤 말을 하면 좋을까요?</li>
+            </ol>
+            <button id="restart" class="primary" type="button">처음부터 다시 듣기</button>
+          </section>
+        </div>
+      </div>
+      <div class="controls" aria-label="재생 제어">
+        <button id="previous" type="button">이전 장</button>
+        <button id="play" class="primary" type="button">일시정지</button>
+        <button id="replay" type="button">이 장 다시 듣기</button>
+        <button id="next" type="button">다음 장</button>
+      </div>
+      <div class="settings" aria-label="재생 설정">
+        <label><input id="auto" type="checkbox" checked> 자동 넘김</label>
+        <label><input id="music" type="checkbox" checked> 피아노 반주</label>
+        <label><input id="effects" type="checkbox" checked> 효과음</label>
+        <label for="volume">전체 음량</label><input id="volume" type="range" min="0" max="1" step="0.05" value="0.8">
+      </div>
+    </section>
+  </main>
+</body>
+</html>
